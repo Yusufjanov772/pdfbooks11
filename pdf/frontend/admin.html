@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Admin Panel</title>
+
+    <link rel="stylesheet" href="admin.css">
+
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="sidebar">
+
+        <div class="logo">
+            <i class="fa-solid fa-book"></i>
+            <h2>PDF Library</h2>
+        </div>
+
+        <ul>
+
+            <li class="active" data-page="dashboard">
+                <i class="fa-solid fa-chart-line"></i>
+                Dashboard
+            </li>
+
+            <li data-page="books">
+                <i class="fa-solid fa-book-open"></i>
+                Books
+            </li>
+
+            <li data-page="categories">
+                <i class="fa-solid fa-layer-group"></i>
+                Categories
+            </li>
+
+            <li data-page="users">
+                <i class="fa-solid fa-users"></i>
+                Users
+            </li>
+
+            <li data-page="favorites">
+                <i class="fa-solid fa-heart"></i>
+                Favorites
+            </li>
+
+            <li data-page="history">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                History
+            </li>
+
+            <li data-page="statistics">
+                <i class="fa-solid fa-chart-pie"></i>
+                Statistics
+            </li>
+
+        </ul>
+
+    </div>
+
+    <div class="main">
+
+        <header>
+
+            <div class="title">
+                <h1>Admin Dashboard</h1>
+            </div>
+
+            <div class="admin-info">
+
+                <img id="adminAvatar" src="https://ui-avatars.com/api/?name=A" alt="">
+
+                <div>
+
+                    <h3 id="adminName">
+                        Admin
+                    </h3>
+
+                    <span>Administrator</span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <section class="cards">
+
+            <div class="card">
+                <h2 id="totalBooks">0</h2>
+                <p>Books</p>
+            </div>
+
+            <div class="card">
+                <h2 id="totalUsers">0</h2>
+                <p>Users</p>
+            </div>
+
+            <div class="card">
+                <h2 id="totalDownloads">0</h2>
+                <p>Downloads</p>
+            </div>
+
+            <div class="card">
+                <h2 id="totalViews">0</h2>
+                <p>Views</p>
+            </div>
+
+        </section>
+
+        <section class="content">
+
+            <div id="dashboardPage" class="page active">
+
+                <h2>Dashboard</h2>
+
+                <div id="dashboardContent"></div>
+
+            </div>
+
+            <div id="booksPage" class="page">
+
+                <div class="page-header">
+
+                    <h2>Books</h2>
+
+                    <button id="addBookBtn">
+                        <i class="fa-solid fa-plus"></i>
+                        Add Book
+                    </button>
+
+                </div>
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+                            <th>Cover</th>
+                            <th>Title</th>
+                            <th>Author</th>
+                            <th>Category</th>
+                            <th>Actions</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="booksTable">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div id="categoriesPage" class="page">
+
+                <div class="page-header">
+
+                    <h2>Categories</h2>
+
+                    <button id="addCategoryBtn">
+                        Add Category
+                    </button>
+
+                </div>
+
+                <div id="categoriesList"></div>
+
+            </div>
+
+            <div id="usersPage" class="page">
+
+                <h2>Users</h2>
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Username</th>
+                            <th>Telegram</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="usersTable">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div id="favoritesPage" class="page">
+
+                <h2>Favorites</h2>
+
+                <div id="favoritesList"></div>
+
+            </div>
+
+            <div id="historyPage" class="page">
+
+                <h2>Reading History</h2>
+
+                <div id="historyList"></div>
+
+            </div>
+
+            <div id="statisticsPage" class="page">
+
+                <h2>Statistics</h2>
+
+                <canvas id="statisticsChart"></canvas>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <div class="modal" id="bookModal">
+
+        <div class="modal-content">
+
+            <h2>Add Book</h2>
+
+            <form id="bookForm">
+
+                <input type="text" id="title" placeholder="Book title" required>
+
+                <input type="text" id="author" placeholder="Author" required>
+
+                <textarea id="description" placeholder="Description"></textarea>
+
+                <input type="number" id="pages" placeholder="Pages">
+
+                <input type="text" id="language" placeholder="Language">
+
+                <select id="category">
+
+                </select>
+
+                <label>Cover</label>
+
+                <input type="file" id="cover" accept="image/*">
+
+                <label>PDF</label>
+
+                <input type="file" id="pdf" accept=".pdf" required>
+
+                <button type="submit">
+
+                    Save Book
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script src="login.js"></script>
+    <script src="books.js"></script>
+    <script src="favorite.js"></script>
+    <script src="history.js"></script>
+    <script src="statistics.js"></script>
+    <script src="admin.js"></script>
+
+</body>
+
+</html>

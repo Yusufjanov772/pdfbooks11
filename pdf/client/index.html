@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PDF Library</title>
+
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+
+            <div class="user">
+
+                <img id="userAvatar" src="https://ui-avatars.com/api/?name=U">
+
+                <div>
+
+                    <h2 id="userName">
+                        User
+                    </h2>
+
+                    <span>
+                        Telegram Library
+                    </span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <div class="search">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input type="text" id="searchInput" placeholder="Kitob nomini qidiring...">
+
+        </div>
+
+        <div class="categories" id="categories">
+
+        </div>
+
+        <div class="books-grid" id="booksGrid">
+
+        </div>
+
+    </div>
+
+    <div class="bottom-nav">
+
+        <button id="homeBtn">
+
+            <i class="fa-solid fa-house"></i>
+
+            <span>Home</span>
+
+        </button>
+
+        <button id="favoriteBtn">
+
+            <i class="fa-solid fa-heart"></i>
+
+            <span>Favorite</span>
+
+        </button>
+
+        <button id="historyBtn">
+
+            <i class="fa-solid fa-clock-rotate-left"></i>
+
+            <span>History</span>
+
+        </button>
+
+        <button id="profileBtn">
+
+            <i class="fa-solid fa-user"></i>
+
+            <span>Profile</span>
+
+        </button>
+
+    </div>
+
+    <div id="pdfModal" class="modal">
+
+        <div class="modal-content">
+
+            <span class="close" id="closeModal">
+
+                &times;
+
+            </span>
+
+            <iframe id="pdfViewer" width="100%" height="600">
+
+            </iframe>
+
+        </div>
+
+    </div>
+
+    <script src="books.js"></script>
+
+    <script src="favorite.js"></script>
+
+    <script src="history.js"></script>
+
+    <script src="statistics.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
